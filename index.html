@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Carta de Navidad Diksha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gelasio:ital@0;1&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: una sola columna; hasta que se abre, en pantalla solo están el logo y el sobre. Mundo único: fondo rojo navidad, sobre de papel envejecido, tinta verde y lacre rojo. */
+:root {
+  --red: #a3121a;
+  --red-hi: #b91c24;
+  --red-lo: #7c0c12;
+  --paper: #e8dac0;
+  --paper-hi: #f1e6d1;
+  --paper-lo: #d5c19d;
+  --paper-in: #c4ad85;
+  --ivory: #f7f0e3;
+  --ink: #1f4a2c;
+  --f-serif: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+  --f-script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --f-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --f-body: "Gelasio", Georgia, "Times New Roman", serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--red);
+  color: var(--ivory);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(85% 60% at 50% 40%, var(--red-hi), var(--red) 65%, var(--red-lo) 120%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--grain-dark);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding-block: clamp(40px, 20vh, 190px) 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.sender { position: absolute; left: 5cqw; top: 4.5cqw; width: 17cqw; height: auto; mix-blend-mode: multiply; }
+
+/* Escena: el sobre escala con su contenedor (unidades cqw) */
+.scene-wrap { position: relative; width: 100%; max-width: 520px; container-type: inline-size; }
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene[data-state="front"] { cursor: pointer; }
+.scene:focus-visible .env-face { outline: 1.5px dashed var(--ivory); outline-offset: 2cqw; }
+
+.layer { position: absolute; inset: 0; }
+.group { translate: 0 -17cqw; }
+.scene[data-state="revealed"] .group { translate: 0 0; }
+.floater { animation: float 3.2s ease-in-out infinite alternate; }
+.is-open .floater { animation: none; }
+@keyframes float { from { translate: 0 0; } to { translate: 0 -.9cqw; } }
+
+.env { position: absolute; left: 6cqw; top: 38cqw; width: 88cqw; height: 58cqw; }
+
+.shadow {
+  position: absolute;
+  left: 11cqw; width: 78cqw; top: 93.5cqw; height: 6cqw;
+  background: radial-gradient(closest-side, rgba(40, 0, 4, .45), transparent);
+}
+
+/* Papel envejecido: manchas suaves, un pliegue y bordes más oscuros */
+.aged {
+  background:
+    var(--grain),
+    radial-gradient(38% 30% at 84% 80%, rgba(140, 95, 45, .16), transparent 70%),
+    radial-gradient(26% 22% at 12% 18%, rgba(140, 95, 45, .12), transparent 70%),
+    radial-gradient(20% 14% at 60% 8%, rgba(140, 95, 45, .08), transparent 70%),
+    linear-gradient(97deg, transparent 61.6%, rgba(110, 75, 35, .09) 62%, rgba(255, 250, 238, .22) 62.4%, transparent 63%),
+    linear-gradient(160deg, var(--paper-hi), var(--paper) 55%, var(--paper-lo));
+}
+
+.env-back {
+  border-radius: .8cqw;
+  background: var(--grain), linear-gradient(180deg, #a98f66, var(--paper-in) 40%);
+}
+
+.env-flap { transform-origin: 50% 0; filter: drop-shadow(0 .5cqw .5cqw rgba(90, 55, 20, .28)); }
+.env-flap.is-open { filter: none; }
+.flap-out, .flap-in {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 53.5% 57%, 50% 59%, 46.5% 57%);
+}
+.flap-in { background: var(--grain), linear-gradient(0deg, #b39a70, var(--paper-in)); visibility: hidden; }
+.env-flap.is-open .flap-out { visibility: hidden; }
+.env-flap.is-open .flap-in { visibility: visible; }
+
+.env-pocket { filter: drop-shadow(0 -.25cqw .3cqw rgba(90, 55, 20, .22)); }
+.pocket-shape {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  border-radius: .8cqw;
+}
+.pocket-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pocket-lines .seam { fill: none; stroke: rgba(100, 65, 25, .22); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+
+.seal { position: absolute; left: 43.5cqw; top: 64.5cqw; width: 13cqw; height: 13cqw; }
+.seal svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .5cqw .45cqw rgba(60, 15, 5, .35)); }
+
+/* Cara delantera */
+.env-face {
+  border-radius: .8cqw;
+  box-shadow: inset 0 0 3.2cqw rgba(110, 70, 25, .22), 0 .2cqw .4cqw rgba(40, 0, 4, .25);
+}
+.face-text {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding-top: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 400 10.4cqw/1.02 var(--f-script);
+  color: var(--ink);
+  rotate: -3deg;
+}
+.stamp {
+  --s: 1.6cqw;
+  position: absolute;
+  right: 4.5cqw;
+  top: 4.5cqw;
+  width: 11cqw;
+  height: 13.5cqw;
+  padding: 1cqw;
+  background: #fbf7ee;
+  rotate: 4deg;
+  -webkit-mask: radial-gradient(circle .55cqw at 50% 50%, #0000 96%, #000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,
+                linear-gradient(#000 0 0) calc(var(--s) / 2) calc(var(--s) / 2) / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat;
+  mask: radial-gradient(circle .55cqw at 50% 50%, #0000 96%, #000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,
+        linear-gradient(#000 0 0) calc(var(--s) / 2) calc(var(--s) / 2) / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat;
+  filter: drop-shadow(0 .25cqw .25cqw rgba(90, 55, 20, .25));
+}
+.stamp-art { width: 100%; height: 100%; border: .2cqw solid var(--red); background-color: var(--paper); background-size: 290% auto; background-repeat: no-repeat; background-position: 44% 50%; }
+
+/* El dibujo */
+.card {
+  position: absolute;
+  left: 50%;
+  top: var(--cy, 35.5cqw);
+  width: var(--cw, 84cqw);
+  aspect-ratio: var(--ar, 1.252);
+  margin: 0;
+  padding: 2.2cqw;
+  background: #fbf7ee;
+  border-radius: .3cqw;
+  box-shadow: 0 .15cqw .3cqw rgba(40, 0, 4, .18), 0 2.4cqw 5cqw rgba(40, 0, 4, .32);
+  transform-origin: 50% 50%;
+  transform: var(--t-in, translate(-50%, -50%) translateY(31.5cqw) scale(.7));
+}
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; }
+.z5 { z-index: 5; } .z6 { z-index: 6; } .z7 { z-index: 7; }
+.env-flap.is-open { z-index: 2; }
+
+/* Estados */
+.scene[data-state="front"] .back-layer,
+.scene[data-state="front"] .card { visibility: hidden; }
+.scene:not([data-state="front"]) .env-face { visibility: hidden; }
+.scene[data-state="revealed"] .env-layer { visibility: hidden; }
+.scene[data-state="revealed"] .card { z-index: 8; transform: var(--t-final, translate(-50%, -50%) scale(1)); }
+.is-revealed .scene { margin-bottom: calc(-1 * var(--trim, 28cqw)); }
+
+/* Texto tras abrir */
+.reveal { display: flex; flex-direction: column; align-items: center; }
+.from-line { margin: 0; max-width: 22ch; font: 400 25px/1.2 var(--f-serif); text-wrap: balance; }
+.script-line { margin: -2px 0 0; font: 400 clamp(46px, 12vw, 58px)/1.15 var(--f-script); }
+.divider { display: flex; align-items: center; gap: 12px; margin: 30px 0 18px; color: color-mix(in srgb, var(--ivory) 70%, transparent); }
+.divider i { width: 44px; height: 1px; background: currentColor; opacity: .6; }
+.divider svg { width: 10px; height: 10px; fill: currentColor; }
+.reveal h2 { margin: 0; font: 400 clamp(40px, 10vw, 54px)/1 var(--f-serif); letter-spacing: -.01em; }
+.body-copy { margin: 16px 0 0; max-width: 32ch; font: 400 16.5px/1.75 var(--f-body); color: color-mix(in srgb, var(--ivory) 78%, transparent); text-wrap: pretty; }
+.btn {
+  margin-top: 32px;
+  font: 700 12.5px/1 var(--f-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ivory);
+  color: var(--red);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.btn:hover { background: var(--paper); }
+.btn:focus-visible { outline: 1.5px solid var(--ivory); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floater { animation: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap" id="main">
+  <div class="scene-wrap">
+    <div class="scene" id="scene" data-state="front" role="button" tabindex="0" aria-label="Abre tu felicitación">
+      <div class="layer group" id="group">
+        <div class="shadow env-layer" id="shadow"></div>
+        <div class="layer floater">
+          <div class="layer flipper" id="flipper">
+            <div class="env env-back env-layer back-layer z1"></div>
+
+            <div class="env env-flap env-layer back-layer z5" id="flap">
+              <div class="flap-out aged"></div>
+              <div class="flap-in"></div>
+            </div>
+
+            <figure class="card z3" id="card">
+              <img id="drawing" alt="" decoding="async">
+            </figure>
+
+            <div class="env env-pocket env-layer back-layer z4">
+              <div class="pocket-shape aged">
+                <svg class="pocket-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="seam" d="M0 100 L43 57 M100 100 L57 57"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="seal env-layer back-layer z6" id="seal" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <defs>
+                  <radialGradient id="wax" cx="38%" cy="32%" r="72%">
+                    <stop offset="0" stop-color="#c8333a"></stop>
+                    <stop offset=".55" stop-color="#951219"></stop>
+                    <stop offset="1" stop-color="#5e070c"></stop>
+                  </radialGradient>
+                </defs>
+                <path d="M50 3 C61 2 70 7 79 13 C88 19 96 28 97 41 C98 53 96 63 90 72 C84 82 75 92 62 95 C50 98 37 98 27 92 C16 86 8 77 4 64 C1 52 3 39 9 29 C16 18 25 8 38 5 Z" fill="url(#wax)"></path>
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#5a060b" stroke-width="2.4" opacity=".7"></circle>
+                <circle cx="50" cy="50" r="33.5" fill="none" stroke="#d8565c" stroke-width="1" opacity=".4"></circle>
+                <text x="51" y="64" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#d8565c" opacity=".45">D</text>
+                <text x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="42" fill="#560509">D</text>
+              </svg>
+            </div>
+
+            <div class="env env-face aged z7" id="face">
+              <img class="sender" src="logo-diksha.png" alt="Diksha España">
+              <div class="stamp"><div class="stamp-art" id="stampArt"></div></div>
+              <p class="face-text"><span>Abre tu</span><span>felicitación</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="reveal" id="reveal" hidden aria-live="polite">
+    <p class="from-line" id="fromLine">Los niños y niñas de Diksha te desean</p>
+    <p class="script-line">felices fiestas</p>
+    <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"></path></svg><i></i></div>
+    <h2>Muchas gracias</h2>
+    <p class="body-copy">Gracias por acompañarlos un año más.</p>
+    <button class="btn" id="again" type="button">Abrir otra carta</button>
+  </section>
+</main>
+
+<script>
+/* Una línea por dibujo. Cada visita abre uno al azar.
+   "nombre" es opcional: si se rellena, el texto pasa a "[nombre] te desea felices fiestas".
+   "sello" es la zona del dibujo que se ve ampliada en el sello del sobre. */
+const CARTAS = [
+  { dibujo: 'dibujos/dibujo-01.jpg', nombre: '', sello: '44% 50%' },
+  { dibujo: 'dibujos/dibujo-02.jpg', nombre: '', sello: '50% 12%' },
+  { dibujo: 'dibujos/dibujo-03.jpg', nombre: '', sello: '20% 60%' },
+  { dibujo: 'dibujos/dibujo-04.jpg', nombre: '', sello: '45% 45%' },
+  { dibujo: 'dibujos/dibujo-05.jpg', nombre: '', sello: '50% 30%' },
+  { dibujo: 'dibujos/dibujo-06.jpg', nombre: '', sello: '50% 38%' },
+  { dibujo: 'dibujos/dibujo-07.jpg', nombre: '', sello: '50% 50%' },
+  { dibujo: 'dibujos/dibujo-08.jpg', nombre: '', sello: '25% 55%' },
+  { dibujo: 'dibujos/dibujo-09.jpg', nombre: '', sello: '50% 10%' },
+  { dibujo: 'dibujos/dibujo-10.jpg', nombre: '', sello: '50% 70%' },
+  { dibujo: 'dibujos/dibujo-11.jpg', nombre: '', sello: '72% 60%' },
+  { dibujo: 'dibujos/dibujo-12.jpg', nombre: '', sello: '50% 35%' },
+];
+const TEXTO_GENERICO = 'Los niños y niñas de Diksha te desean';
+
+const $ = (id) => document.getElementById(id);
+const main = $('main'), scene = $('scene'), group = $('group'), flipper = $('flipper');
+const card = $('card'), drawing = $('drawing'), stampArt = $('stampArt');
+const flap = $('flap'), seal = $('seal'), reveal = $('reveal'), again = $('again'), fromLine = $('fromLine');
+const envLayers = [...scene.querySelectorAll('.env-layer')];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const ENV_CENTER = 67;   // centro vertical del sobre (cqw)
+const RISE_CENTER = 46;  // centro del dibujo cuando asoma
+const INSIDE_SCALE = 0.7;
+const LIFT = '0 -17cqw'; // el sobre empieza centrado y baja al abrirse
+
+const T = (dy, s) => `translate(-50%, -50%) translateY(${dy.toFixed(2)}cqw) scale(${s})`;
+const FLAP = (deg) => `perspective(900px) rotateX(${deg}deg)`;
+const FLIP = (deg, s = 1) => `perspective(1600px) rotateY(${deg}deg) scale(${s})`;
+const anim = (el, frames, ms, easing = 'cubic-bezier(.4, 0, .2, 1)', delay = 0) =>
+  el.animate(frames, { duration: ms, easing, delay, fill: 'both' });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let geo = { cy: 35.5 };
+let current = -1;
+let busy = false;
+
+/* Ajusta la tarjeta a la proporción real de cada dibujo (horizontal o vertical). */
+function layout(ar) {
+  const w = Math.min(84, 70 * ar);
+  const h = w / ar;
+  const cy = 2 + h / 2;
+  geo = { cy };
+  scene.style.setProperty('--ar', ar);
+  scene.style.setProperty('--cw', `${w}cqw`);
+  scene.style.setProperty('--cy', `${cy}cqw`);
+  scene.style.setProperty('--trim', `${100 - (2 + h) - 4}cqw`);
+  scene.style.setProperty('--t-in', T(ENV_CENTER - cy, INSIDE_SCALE));
+  scene.style.setProperty('--t-final', T(0, 1));
+}
+
+function fill(i) {
+  const c = CARTAS[i];
+  drawing.onload = () => layout(drawing.naturalWidth / drawing.naturalHeight);
+  drawing.src = c.dibujo;
+  if (drawing.complete && drawing.naturalWidth) layout(drawing.naturalWidth / drawing.naturalHeight);
+  drawing.alt = c.nombre ? `Dibujo navideño de ${c.nombre}` : 'Dibujo navideño hecho por un niño de Diksha';
+  stampArt.style.backgroundImage = `url("${c.dibujo}")`;
+  stampArt.style.backgroundPosition = c.sello || '50% 50%';
+  fromLine.textContent = c.nombre ? `${c.nombre} te desea` : TEXTO_GENERICO;
+}
+
+/* Deja cargado el siguiente dibujo para que "Abrir otra carta" no espere */
+let upcoming = -1;
+function preloadNext() {
+  if (CARTAS.length < 2) return;
+  upcoming = pick();
+  new Image().src = CARTAS[upcoming].dibujo;
+}
+
+function pick() {
+  if (CARTAS.length === 1) return 0;
+  let i;
+  do { i = Math.floor(Math.random() * CARTAS.length); } while (i === current);
+  return i;
+}
+
+function setState(s) { scene.dataset.state = s; }
+
+function clearAnimations() {
+  [scene, ...scene.querySelectorAll('*'), ...reveal.children].forEach((el) =>
+    el.getAnimations().forEach((a) => {
+      if (typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation) return;
+      a.cancel();
+    })
+  );
+}
+
+function showReveal() {
+  main.classList.add('is-revealed');
+  reveal.hidden = false;
+  preloadNext();
+  if (reduce.matches) return;
+  [...reveal.children].forEach((el, i) =>
+    anim(el, [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], 650, 'cubic-bezier(.2, .7, .2, 1)', i * 90)
+  );
+}
+
+async function openLetter() {
+  if (busy || scene.dataset.state !== 'front') return;
+  busy = true;
+  main.classList.add('is-open');
+  scene.setAttribute('aria-label', 'Felicitación abierta');
+
+  if (reduce.matches) {
+    setState('revealed');
+    showReveal();
+    busy = false;
+    return;
+  }
+
+  const tIn = T(ENV_CENTER - geo.cy, INSIDE_SCALE);
+  const tRise = T(RISE_CENTER - geo.cy, INSIDE_SCALE);
+  const tFinal = T(0, 1);
+
+  // 1. El sobre se da la vuelta
+  await anim(flipper, [{ transform: FLIP(0) }, { transform: FLIP(90, 1.04) }], 340, 'cubic-bezier(.55, 0, .9, .45)').finished;
+  setState('back');
+  await anim(flipper, [{ transform: FLIP(-90, 1.04) }, { transform: FLIP(0) }], 480, 'cubic-bezier(.1, .55, .3, 1)').finished;
+  await wait(220);
+
+  // 2. Se levanta el lacre
+  setState('open');
+  await anim(seal, [
+    { scale: '1', opacity: 1, translate: '0 0' },
+    { scale: '1.08', opacity: 1, offset: .35 },
+    { scale: '.86', opacity: 0, translate: '0 -2cqw' },
+  ], 460, 'cubic-bezier(.3, 0, .3, 1)').finished;
+
+  // 3. Se abre la solapa mientras el sobre baja para dejar sitio
+  anim(group, [{ translate: LIFT }, { translate: '0 0' }], 900, 'cubic-bezier(.45, 0, .25, 1)');
+  const flapAnim = anim(flap, [{ transform: FLAP(0) }, { transform: FLAP(180) }], 780, 'cubic-bezier(.6, 0, .35, 1)', 80);
+  setTimeout(() => flap.classList.add('is-open'), 470);
+  await flapAnim.finished;
+
+  // 4. Asoma el dibujo
+  await anim(card, [{ transform: tIn }, { transform: tRise }], 760, 'cubic-bezier(.22, .8, .3, 1)').finished;
+
+  // 5. El dibujo sale del todo y el sobre se retira
+  card.style.zIndex = '8';
+  envLayers.filter((el) => el !== seal).forEach((el) =>
+    anim(el, [{ translate: '0 0', opacity: 1 }, { translate: '0 26cqw', opacity: 0 }], 720, 'cubic-bezier(.5, 0, .75, 0)')
+  );
+  await anim(card, [{ transform: tRise }, { transform: tFinal }], 1050, 'cubic-bezier(.2, .75, .2, 1)').finished;
+
+  setState('revealed');
+  card.style.zIndex = '';
+  showReveal();
+  busy = false;
+}
+
+async function reset() {
+  if (busy) return;
+  busy = true;
+  reveal.hidden = true;
+  main.classList.remove('is-revealed', 'is-open');
+  clearAnimations();
+  flap.classList.remove('is-open');
+  card.style.zIndex = '';
+  current = upcoming >= 0 ? upcoming : pick();
+  fill(current);
+  setState('front');
+  scene.setAttribute('aria-label', 'Abre tu felicitación');
+  scene.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
+  if (!reduce.matches) {
+    await anim(group, [{ opacity: 0, translate: '0 -13cqw' }, { opacity: 1, translate: LIFT }], 650, 'cubic-bezier(.2, .7, .2, 1)').finished;
+  }
+  busy = false;
+}
+
+scene.addEventListener('click', openLetter);
+scene.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+});
+again.addEventListener('click', reset);
+
+layout(1252 / 1000);
+current = pick();
+fill(current);
+</script>
+
+</body>
+</html>
