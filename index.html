@@ -289,7 +289,7 @@ body::after {
             <div class="env env-face aged z7" id="face">
               <img class="sender" src="logo-diksha.png" alt="Diksha España">
               <div class="stamp"><div class="stamp-art" id="stampArt"></div></div>
-              <p class="face-text"><span>Abre tu</span><span>felicitación</span></p>
+              <p class="face-text"><span id="face1">Abre tu</span><span id="face2">felicitación</span></p>
             </div>
           </div>
         </div>
@@ -299,10 +299,10 @@ body::after {
 
   <section class="reveal" id="reveal" hidden aria-live="polite">
     <p class="from-line" id="fromLine">Los niños y niñas de Diksha te desean</p>
-    <p class="script-line">felices fiestas</p>
+    <p class="script-line" id="scriptLine">felices fiestas</p>
     <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"></path></svg><i></i></div>
-    <h2>Muchas gracias</h2>
-    <p class="body-copy">Gracias por acompañarlos un año más.</p>
+    <h2 id="thanksTitle">Muchas gracias</h2>
+    <p class="body-copy" id="bodyCopy">Gracias por acompañarlos un año más.</p>
     <button class="btn" id="again" type="button">Abrir otra carta</button>
   </section>
 </main>
@@ -325,7 +325,39 @@ const CARTAS = [
   { dibujo: 'dibujos/dibujo-11.jpg', nombre: '', sello: '72% 60%' },
   { dibujo: 'dibujos/dibujo-12.jpg', nombre: '', sello: '50% 35%' },
 ];
-const TEXTO_GENERICO = 'Los niños y niñas de Diksha te desean';
+/* Textos en los dos idiomas. Con #en al final del enlace, la carta sale en inglés. */
+const TEXTOS = {
+  es: {
+    titulo: 'Carta de Navidad Diksha',
+    sobre: ['Abre tu', 'felicitación'],
+    abrir: 'Abre tu felicitación',
+    abierta: 'Felicitación abierta',
+    desean: 'Los niños y niñas de Diksha te desean',
+    desea: (n) => `${n} te desea`,
+    fiestas: 'felices fiestas',
+    gracias: 'Muchas gracias',
+    cuerpo: 'Gracias por acompañarlos un año más.',
+    otra: 'Abrir otra carta',
+    alt: 'Dibujo navideño hecho por un niño o niña de Diksha',
+    altNombre: (n) => `Dibujo navideño de ${n}`,
+  },
+  en: {
+    titulo: 'Diksha Christmas Letter',
+    sobre: ['Open your', 'Christmas card'],
+    abrir: 'Open your Christmas card',
+    abierta: 'Christmas card opened',
+    desean: 'The children of Diksha wish you',
+    desea: (n) => `${n} wishes you`,
+    fiestas: 'a merry Christmas',
+    gracias: 'Thank you',
+    cuerpo: 'We are grateful to have you by their side for another year.',
+    otra: 'Open another letter',
+    alt: 'Christmas drawing by a child from Diksha',
+    altNombre: (n) => `Christmas drawing by ${n}`,
+  },
+};
+let lang = location.hash === '#en' ? 'en' : 'es';
+const L = () => TEXTOS[lang];
 
 const $ = (id) => document.getElementById(id);
 const main = $('main'), scene = $('scene'), group = $('group'), flipper = $('flipper');
@@ -369,11 +401,29 @@ function fill(i) {
   drawing.onload = () => layout(drawing.naturalWidth / drawing.naturalHeight);
   drawing.src = c.dibujo;
   if (drawing.complete && drawing.naturalWidth) layout(drawing.naturalWidth / drawing.naturalHeight);
-  drawing.alt = c.nombre ? `Dibujo navideño de ${c.nombre}` : 'Dibujo navideño hecho por un niño de Diksha';
+  drawing.alt = c.nombre ? L().altNombre(c.nombre) : L().alt;
   stampArt.style.backgroundImage = `url("${c.dibujo}")`;
   stampArt.style.backgroundPosition = c.sello || '50% 50%';
-  fromLine.textContent = c.nombre ? `${c.nombre} te desea` : TEXTO_GENERICO;
+  fromLine.textContent = c.nombre ? L().desea(c.nombre) : L().desean;
 }
+
+function applyLang() {
+  const t = L();
+  document.documentElement.lang = lang;
+  document.title = t.titulo;
+  $('face1').textContent = t.sobre[0];
+  $('face2').textContent = t.sobre[1];
+  $('scriptLine').textContent = t.fiestas;
+  $('thanksTitle').textContent = t.gracias;
+  $('bodyCopy').textContent = t.cuerpo;
+  again.textContent = t.otra;
+  scene.setAttribute('aria-label', scene.dataset.state === 'front' ? t.abrir : t.abierta);
+  if (current >= 0) fill(current);
+}
+window.addEventListener('hashchange', () => {
+  lang = location.hash === '#en' ? 'en' : 'es';
+  applyLang();
+});
 
 /* Deja cargado el siguiente dibujo para que "Abrir otra carta" no espere */
 let upcoming = -1;
@@ -415,7 +465,7 @@ async function openLetter() {
   if (busy || scene.dataset.state !== 'front') return;
   busy = true;
   main.classList.add('is-open');
-  scene.setAttribute('aria-label', 'Felicitación abierta');
+  scene.setAttribute('aria-label', L().abierta);
 
   if (reduce.matches) {
     setState('revealed');
@@ -475,7 +525,7 @@ async function reset() {
   current = upcoming >= 0 ? upcoming : pick();
   fill(current);
   setState('front');
-  scene.setAttribute('aria-label', 'Abre tu felicitación');
+  scene.setAttribute('aria-label', L().abrir);
   scene.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
   if (!reduce.matches) {
     await anim(group, [{ opacity: 0, translate: '0 -13cqw' }, { opacity: 1, translate: LIFT }], 650, 'cubic-bezier(.2, .7, .2, 1)').finished;
@@ -492,6 +542,7 @@ again.addEventListener('click', reset);
 layout(1252 / 1000);
 current = pick();
 fill(current);
+applyLang();
 </script>
 
 </body>
